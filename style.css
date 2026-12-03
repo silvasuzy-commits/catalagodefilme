@@ -1,47 +1,164 @@
 
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+.cabeçalho {
+    background-color: #150000;
+    border-bottom: 3px solid #ff0000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.cabeçalho-título {
+    color: #ff0000;
+    font-size: 40px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px red;
+}
+
+.imagem-logo {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ÁREA DOS FILMES */
+main {
+    padding: 40px 20px;
+}
+
 .filme-serie {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
     align-items: stretch;
     gap: 20px;
     flex-wrap: nowrap;
     width: 100%;
 }
 
+/* CARDS */
 .filme-1,
 .filme-2,
 .filme-3 {
     background-color: #151515;
-    width: 33.33%;
+    width: calc(33.33% - 14px);
     min-width: 0;
-    padding: 15px;
-    border: 2px solid red;
+    padding: 20px;
+    border: 2px solid #990000;
     border-radius: 12px;
     text-align: center;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
+    transition: 0.3s;
 }
 
+/* EFEITO AO PASSAR O MOUSE */
+.filme-1:hover,
+.filme-2:hover,
+.filme-3:hover {
+    transform: translateY(-8px);
+    border-color: red;
+    box-shadow: 0 0 20px red;
+}
+
+/* TÍTULOS */
+.título-filme-1,
+.titulo-filme-2,
+.filme-titulo-3 {
+    color: #ff0000;
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* IMAGENS DOS FILMES */
 .filme-1 img,
 .filme-2 img,
 .filme-3 img {
     width: 100%;
-    height: 300px;
+    height: 350px;
     object-fit: cover;
+    border: 2px solid #990000;
+    border-radius: 8px;
     margin-bottom: 15px;
 }
 
-.título-filme-1,
-.titulo-filme-2,
-.filme-titulo-3 {
-    color: red;
-    margin-bottom: 15px;
-}
-
+/* DESCRIÇÕES */
 .resumo-filme-1,
 .resumo-filme-2,
 .resumo-filme-3 {
-    color: white;
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.6;
     text-align: justify;
-    line-height: 1.5;
 }
 
+/* RODAPÉ */
+.rodapé {
+    background-color: #150000;
+    border-top: 3px solid red;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.rodapé p {
+    color: #ff0000;
+    font-size: 16px;
+}
+
+.rodapé img {
+    width: 90px;
+    height: 45px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.rodapé img:hover {
+    transform: scale(1.2);
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+    .cabeçalho {
+        flex-direction: column;
+    }
+
+    .cabeçalho-título {
+        font-size: 28px;
+    }
+
+    .filme-serie {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filme-1,
+    .filme-2,
+    .filme-3 {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .rodapé {
+        flex-direction: column;
+    }
+}
